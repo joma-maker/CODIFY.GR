@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="ru">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Codify Attendance</title>
+    <link rel="stylesheet" href="styles.css?v=2" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="app-header">
+        <div>
+          <p class="eyebrow">Codify Attendance</p>
+          <h1>Учёт посещаемости в учебных кабинетах</h1>
+          <p class="subtext">
+            Быстрая и понятная отметка присутствия только для студентов.
+          </p>
+        </div>
+        <div id="liveClock" class="clock-chip"></div>
+      </header>
+
+      <main>
+        <section id="student" class="panel active">
+          <div class="student-hero">
+            <div class="hero-card">
+              <p class="eyebrow">Студент</p>
+              <h2>Отметить присутствие</h2>
+              <p class="hero-description">Откройте страницу и отметьтесь на текущем занятии одним нажатием.</p>
+
+              <div id="studentLesson" class="info-block hero-info"></div>
+
+              <div class="room-cards">
+                <div class="room-card">
+                  <div class="room-card-title">Кабинет 101</div>
+                  <div class="room-card-meta">16 студентов</div>
+                  <label class="room-card-label" for="studentName101">Ваше имя</label>
+                  <input id="studentName101" class="room-input" type="text" placeholder="Введите имя" />
+                </div>
+                <div class="room-card">
+                  <div class="room-card-title">Кабинет 203</div>
+                  <div class="room-card-meta">16 студентов</div>
+                  <label class="room-card-label" for="studentName203">Ваше имя</label>
+                  <input id="studentName203" class="room-input" type="text" placeholder="Введите имя" />
+                </div>
+                <div class="room-card">
+                  <div class="room-card-title">Кабинет 305</div>
+                  <div class="room-card-meta">16 студентов</div>
+                  <label class="room-card-label" for="studentName305">Ваше имя</label>
+                  <input id="studentName305" class="room-input" type="text" placeholder="Введите имя" />
+                </div>
+              </div>
+
+              <button id="markBtn" class="mark-button">Отметиться</button>
+              <p id="studentHelper" class="helper"></p>
+            </div>
+          </div>
+
+          <div class="panel-grid">
+            <div class="card">
+              <h3>Личный статус</h3>
+              <div id="studentStatus" class="info-block"></div>
+            </div>
+            <div class="card">
+              <h3>Расписание</h3>
+              <div id="studentSchedule" class="info-block"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="teacher" class="panel">
+          <div class="panel-grid">
+            <div class="card">
+              <div class="field-row">
+                <label class="field-label" for="teacherGroupSelect">Группа</label>
+                <select id="teacherGroupSelect"></select>
+              </div>
+              <div class="field-row">
+                <label class="field-label" for="teacherRoomSelect">Кабинет</label>
+                <select id="teacherRoomSelect"></select>
+              </div>
+              <div id="teacherLesson" class="info-block"></div>
+              <div id="teacherStudents" class="table-wrap"></div>
+            </div>
+            <div class="card">
+              <h3>История посещаемости</h3>
+              <div id="teacherHistory" class="history-list"></div>
+            </div>
+          </div>
+        </section>
+
+        <section id="admin" class="panel">
+          <div class="panel-grid admin-grid">
+            <div class="card">
+              <h3>Кабинеты</h3>
+              <form id="roomForm" class="form-stack">
+                <input name="name" placeholder="Название" required />
+                <input name="number" placeholder="Номер" required />
+                <input name="branch" placeholder="Филиал" required />
+                <button class="primary-btn" type="submit">Добавить кабинет</button>
+              </form>
+              <div id="roomList" class="list"></div>
+            </div>
+            <div class="card">
+              <h3>Расписание</h3>
+              <form id="scheduleForm" class="form-stack">
+                <input name="subject" placeholder="Предмет" required />
+                <input name="teacher" placeholder="Преподаватель" required />
+                <select name="roomId" aria-label="Кабинет"></select>
+                <input name="group" placeholder="Группа" required />
+                <select name="day" aria-label="День недели">
+                  <option value="пн">Понедельник</option>
+                  <option value="вт">Вторник</option>
+                  <option value="ср">Среда</option>
+                  <option value="чт">Четверг</option>
+                  <option value="пт">Пятница</option>
+                  <option value="сб">Суббота</option>
+                  <option value="вс">Воскресенье</option>
+                </select>
+                <label class="field-label" for="scheduleStart">Начало</label>
+                <input id="scheduleStart" name="start" type="time" value="09:00" required />
+                <label class="field-label" for="scheduleEnd">Окончание</label>
+                <input id="scheduleEnd" name="end" type="time" value="10:30" required />
+                <button class="primary-btn" type="submit">Добавить занятие</button>
+              </form>
+              <div id="scheduleList" class="list"></div>
+            </div>
+            <div class="card">
+              <h3>Пользователи</h3>
+              <form id="userForm" class="form-stack">
+                <input name="name" placeholder="Имя" required />
+                <input name="studentId" placeholder="ID студента" />
+                <select name="role" aria-label="Роль пользователя">
+                  <option value="student">Студент</option>
+                  <option value="teacher">Преподаватель</option>
+                </select>
+                <input name="group" placeholder="Группа" />
+                <button class="primary-btn" type="submit">Добавить</button>
+              </form>
+              <div id="userList" class="list"></div>
+            </div>
+            <div class="card">
+              <h3>Отчёты и настройки</h3>
+              <div class="field-row">
+                <label class="field-label" for="reportGroupSelect">Группа</label>
+                <select id="reportGroupSelect"></select>
+              </div>
+              <div id="reportSummary" class="info-block"></div>
+              <div class="button-row">
+                <button id="exportBtn" class="secondary-btn">Экспорт CSV</button>
+              </div>
+              <div class="settings-grid">
+                <label>
+                  Порог опоздания, мин
+                  <input id="lateThreshold" type="number" min="0" max="60" />
+                </label>
+                <label>
+                  Часовой пояс
+                  <input id="timezoneInput" type="text" />
+                </label>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script src="app.js?v=2"></script>
+  </body>
+</html>
+
+
+
+
+
+
